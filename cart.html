@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة المشتريات | Luka Care</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; text-align: center; padding: 20px; }
+        .cart-container { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .item { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 10px 0; }
+        .total { font-size: 1.5rem; font-weight: bold; color: #d4af37; margin-top: 20px; }
+        .btn-checkout { background: #1a1a1a; color: white; padding: 15px; border-radius: 8px; text-decoration: none; display: block; margin-top: 20px; font-weight: bold; }
+        .btn-clear { color: #e74c3c; text-decoration: none; font-size: 0.8rem; display: inline-block; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <h1>🛒 سلتك</h1>
+        {% if items %}
+            {% for item in items %}
+            <div class="item">
+                <span>{{ item.name }}</span>
+                <span>{{ item.price }} ج.م</span>
+            </div>
+            {% endfor %}
+            <div class="total">الإجمالي: {{ total }} ج.م</div>
+            
+            <a href="/checkout" class="btn-checkout">إتمام الطلب والدفع ✅</a>
+            
+            <a href="/clear_cart" class="btn-clear">إفراغ السلة 🗑️</a>
+        {% else %}
+            <p>السلة فاضية يا بطل!</p>
+            <a href="/">ارجع اختار منتجات</a>
+        {% endif %}
+    </div>
+</body>
+</html>
